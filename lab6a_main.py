@@ -37,6 +37,8 @@ def run_simulation(num_nodes):
         # TODO: If t < medium_busy_until, the channel is frozen.
         # Continue to next slot.
         # --- YOUR CODE HERE ---
+        if (t < medium_busy_until):
+            continue
         
         
         # 2. Node Logic (Sensing & Countdown)
@@ -53,7 +55,13 @@ def run_simulation(num_nodes):
             # TODO: Decrement backoff_counter.
             # If counter reaches 0, add node to transmitting_nodes list.
             # --- YOUR CODE HERE ---
-            pass
+            # Decrement counter
+            if node.backoff_counter > 0:
+                node.backoff_counter -= 1
+            
+            # If counter hits 0, they attempt to transmit NOW
+            if node.backoff_counter == 0:
+                transmitting_nodes.append(node)
             
 
         # 3. Collision Detection & Handling
@@ -63,7 +71,9 @@ def run_simulation(num_nodes):
             winner.on_success()
             
             # TODO: Lock the medium for T_SUCCESS slots.
+            medium_busy_until = t + T_SUCCESS
             # TODO: Add DATA_TIME to total_successful_data_slots.
+            total_successful_data_slots += DATA_TIME
             pass
 
         elif len(transmitting_nodes) > 1:
@@ -72,7 +82,8 @@ def run_simulation(num_nodes):
                 node.on_collision()
             
             # TODO: Lock the medium for T_COLLISION slots.
-            pass
+            medium_busy_until = t + T_COLLISION
+            
             
     # 4. Calculate Throughput
     # Throughput = (Total slots used for successful Data) / Total Simulation Slots

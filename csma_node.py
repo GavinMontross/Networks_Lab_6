@@ -28,7 +28,9 @@ class Node:
         TODO: Choose a random backoff_counter between [0, self.cw].
         """
         # --- YOUR CODE HERE ---
-        pass
+        self.is_waiting = True
+        self.backoff_counter = random.randint(0, self.cw)
+        return
 
     def on_collision(self):
         """
@@ -37,7 +39,9 @@ class Node:
         TODO: Reset is_waiting to False (so it will restart backoff next time).
         """
         # --- YOUR CODE HERE ---
-        pass
+        self.cw = min(self.cw * 2, self.cw_max)
+        self.is_waiting = False
+        return
 
     def on_success(self):
         """
@@ -47,4 +51,7 @@ class Node:
         TODO: Reset is_waiting to False.
         """
         # --- YOUR CODE HERE ---
-        pass
+        self.cw = self.cw_min
+        self.successful_packets += 1
+        self.is_waiting = False
+        return
